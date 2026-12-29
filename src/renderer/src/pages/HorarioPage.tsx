@@ -3,58 +3,82 @@ import CatIllustration from '../components/CatIllustration'
 import PawIcon from '../components/PawIcon'
 
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
-const MAX_COLUMNS = 10
-const INITIAL_COLUMNS = 5
-const STORAGE_KEY = 'hora-del-horario:schedule:v1'
+const MAX_HOURS = 10
+const INITIAL_HOURS = 5
+const STORAGE_KEY = 'hora-del-horario:schedule:v2'
+const LEGACY_STORAGE_KEY = 'hora-del-horario:schedule:v1'
 
 interface Schedule {
-  headers: string[]
-  cells: string[][]
+  hours: string[]
+  cells: string[][] // cells[fila de hora][columna de día]
 }
 
 function createInitialSchedule(): Schedule {
   return {
-    headers: Array.from(
-      { length: INITIAL_COLUMNS },
-      (_, i) => `${String(8 + i).padStart(2, '0')}:00`
-    ),
-    cells: DAYS.map(() => Array<string>(INITIAL_COLUMNS).fill(''))
+    hours: Array.from({ length: INITIAL_HOURS }, (_, i) => `${String(8 + i).padStart(2, '0')}:00`),
+    cells: Array.from({ length: INITIAL_HOURS }, () => Array<string>(DAYS.length).fill(''))
   }
+}
+
+function isValidSchedule(
+  value: unknown,
+  dayRows: boolean
+): value is {
+  hours: string[]
+  cells: string[][]
+} {
+  if (typeof value !== 'object' || value === null) return false
+  const { hours, cells } = value as Partial<Schedule>
+  if (!Array.isArray(hours) || !Array.isArray(cells)) return false
+  if (hours.length < 1 || hours.length > MAX_HOURS) return false
+  if (!hours.every((h) => typeof h === 'string')) return false
+  if (cells.length !== (dayRows ? DAYS.length : hours.length)) return false
+  const rowLength = dayRows ? hours.length : DAYS.length
+  return cells.every(
+    (row) =>
+      Array.isArray(row) && row.length === rowLength && row.every((c) => typeof c === 'string')
+  )
 }
 
 function loadSchedule(): Schedule {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return createInitialSchedule()
-
-    const parsed: unknown = JSON.parse(raw)
-    if (typeof parsed !== 'object' || parsed === null) return createInitialSchedule()
-    const { headers, cells } = parsed as Partial<Schedule>
-    if (!Array.isArray(headers) || !Array.isArray(cells)) return createInitialSchedule()
-    if (headers.length < 1 || headers.length > MAX_COLUMNS) return createInitialSchedule()
-    if (cells.length !== DAYS.length) return createInitialSchedule()
-    if (!cells.every((row) => Array.isArray(row) && row.length === headers.length)) {
-      return createInitialSchedule()
-    }
-    if (!headers.every((h) => typeof h === 'string')) return createInitialSchedule()
-    if (!cells.every((row) => row.every((cell) => typeof cell === 'string'))) {
+    if (raw) {
+      const parsed: unknown = JSON.parse(raw)
+      if (isValidSchedule(parsed, false)) return parsed
       return createInitialSchedule()
     }
 
-    return { headers, cells }
+    // Migra un horario guardado con la disposición anterior (días en filas).
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY)
+    if (legacyRaw) {
+      const parsed: unknown = JSON.parse(legacyRaw)
+      if (typeof parsed === 'object' && parsed !== null) {
+        const { headers, cells } = parsed as { headers?: unknown; cells?: unknown }
+        const legacy = { hours: headers, cells }
+        if (isValidSchedule(legacy, true)) {
+          const hours = legacy.hours
+          const migratedCells = Array.from({ length: hours.length }, (_, h) =>
+            DAYS.map((_, d) => legacy.cells[d][h])
+          )
+          return { hours, cells: migratedCells }
+        }
+      }
+    }
   } catch {
     return createInitialSchedule()
   }
+  return createInitialSchedule()
 }
 
-function nextHourLabel(headers: string[]): string {
-  const last = headers[headers.length - 1]
+function nextHourLabel(hours: string[]): string {
+  const last = hours[hours.length - 1]
   const match = /^(\d{1,2}):(\d{2})$/.exec(last ?? '')
   if (match) {
     const hour = (Number(match[1]) + 1) % 24
     return `${String(hour).padStart(2, '0')}:${match[2]}`
   }
-  return `${String(8 + headers.length).padStart(2, '0')}:00`
+  return `${String(8 + hours.length).padStart(2, '0')}:00`
 }
 
 function HorarioPage(): React.JSX.Element {
@@ -64,41 +88,41 @@ function HorarioPage(): React.JSX.Element {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(schedule))
   }, [schedule])
 
-  const columnCount = schedule.headers.length
+  const hourCount = schedule.hours.length
   const todayIndex = (new Date().getDay() + 6) % 7
 
-  const addColumn = (): void => {
+  const addHour = (): void => {
     setSchedule((prev) => {
-      if (prev.headers.length >= MAX_COLUMNS) return prev
+      if (prev.hours.length >= MAX_HOURS) return prev
       return {
-        headers: [...prev.headers, nextHourLabel(prev.headers)],
-        cells: prev.cells.map((row) => [...row, ''])
+        hours: [...prev.hours, nextHourLabel(prev.hours)],
+        cells: [...prev.cells, Array<string>(DAYS.length).fill('')]
       }
     })
   }
 
-  const removeColumn = (): void => {
+  const removeHour = (): void => {
     setSchedule((prev) => {
-      if (prev.headers.length <= 1) return prev
+      if (prev.hours.length <= 1) return prev
       return {
-        headers: prev.headers.slice(0, -1),
-        cells: prev.cells.map((row) => row.slice(0, -1))
+        hours: prev.hours.slice(0, -1),
+        cells: prev.cells.slice(0, -1)
       }
     })
   }
 
-  const updateHeader = (col: number, value: string): void => {
+  const updateHour = (row: number, value: string): void => {
     setSchedule((prev) => ({
       ...prev,
-      headers: prev.headers.map((header, i) => (i === col ? value : header))
+      hours: prev.hours.map((hour, i) => (i === row ? value : hour))
     }))
   }
 
-  const updateCell = (day: number, col: number, value: string): void => {
+  const updateCell = (row: number, col: number, value: string): void => {
     setSchedule((prev) => ({
       ...prev,
-      cells: prev.cells.map((row, r) =>
-        row.map((cell, c) => (r === day && c === col ? value : cell))
+      cells: prev.cells.map((cells, r) =>
+        cells.map((cell, c) => (r === row && c === col ? value : cell))
       )
     }))
   }
@@ -107,7 +131,7 @@ function HorarioPage(): React.JSX.Element {
     if (!window.confirm('¿Borrar todas las actividades del horario?')) return
     setSchedule((prev) => ({
       ...prev,
-      cells: prev.cells.map((row) => row.map(() => ''))
+      cells: prev.cells.map((cells) => cells.map(() => ''))
     }))
   }
 
@@ -131,69 +155,70 @@ function HorarioPage(): React.JSX.Element {
           <button
             type="button"
             className="button button-primary"
-            onClick={addColumn}
-            disabled={columnCount >= MAX_COLUMNS}
+            onClick={addHour}
+            disabled={hourCount >= MAX_HOURS}
           >
-            + Añadir columna
+            + Añadir hora
           </button>
-          <button
-            type="button"
-            className="button"
-            onClick={removeColumn}
-            disabled={columnCount <= 1}
-          >
-            − Quitar columna
+          <button type="button" className="button" onClick={removeHour} disabled={hourCount <= 1}>
+            − Quitar hora
           </button>
           <button type="button" className="button button-ghost" onClick={clearCells}>
             Limpiar
           </button>
         </div>
         <span className="counter" aria-live="polite">
-          Columnas: <strong>{columnCount}</strong> / {MAX_COLUMNS}
-          {columnCount >= MAX_COLUMNS && <span className="counter-note"> · Máximo alcanzado</span>}
+          Horas: <strong>{hourCount}</strong> / {MAX_HOURS}
+          {hourCount >= MAX_HOURS && <span className="counter-note"> · Máximo alcanzado</span>}
         </span>
       </section>
 
       <main className="table-wrapper">
         <table
           className="schedule-table"
-          style={{ minWidth: 150 + columnCount * 124 }}
+          style={{ minWidth: 112 + DAYS.length * 128 }}
           aria-label="Horario semanal"
         >
           <thead>
             <tr>
-              <th scope="col" className="day-header">
-                Día
+              <th scope="col" className="corner-header">
+                Hora
               </th>
-              {schedule.headers.map((header, col) => (
-                <th scope="col" key={col} className="slot-header">
-                  <input
-                    className="slot-input"
-                    type="text"
-                    value={header}
-                    onChange={(e) => updateHeader(col, e.target.value)}
-                    aria-label={`Hora de la columna ${col + 1}`}
-                    placeholder="Hora"
-                  />
+              {DAYS.map((day, col) => (
+                <th
+                  scope="col"
+                  key={day}
+                  className={`day-header${col === todayIndex ? ' today' : ''}`}
+                >
+                  <span className="day-label">
+                    <span>{day}</span>
+                    {col === todayIndex && <span className="today-badge">Hoy</span>}
+                  </span>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {DAYS.map((day, row) => (
-              <tr key={day} className={row === todayIndex ? 'today' : undefined}>
-                <th scope="row" className="day-cell">
-                  <span className="day-name">{day}</span>
-                  {row === todayIndex && <span className="today-badge">Hoy</span>}
+            {schedule.hours.map((hour, row) => (
+              <tr key={row}>
+                <th scope="row" className="hour-cell">
+                  <input
+                    className="hour-input"
+                    type="text"
+                    value={hour}
+                    onChange={(e) => updateHour(row, e.target.value)}
+                    aria-label={`Hora de la fila ${row + 1}`}
+                    placeholder="Hora"
+                  />
                 </th>
-                {schedule.cells[row].map((cell, col) => (
-                  <td key={col} className="activity-cell">
+                {DAYS.map((day, col) => (
+                  <td key={day} className="activity-cell">
                     <input
                       className="activity-input"
                       type="text"
-                      value={cell}
+                      value={schedule.cells[row][col]}
                       onChange={(e) => updateCell(row, col, e.target.value)}
-                      aria-label={`${day}, ${schedule.headers[col] || `columna ${col + 1}`}`}
+                      aria-label={`${hour || `fila ${row + 1}`}, ${day}`}
                       placeholder="Escribe aquí…"
                     />
                   </td>
