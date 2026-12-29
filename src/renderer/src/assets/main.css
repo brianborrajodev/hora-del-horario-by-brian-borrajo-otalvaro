@@ -1,7 +1,8 @@
 @import './base.css';
 
 body {
-  background-image: radial-gradient(circle at 12% 14%, #f5e9d6 0, transparent 38%),
+  background-image:
+    radial-gradient(circle at 12% 14%, #f5e9d6 0, transparent 38%),
     radial-gradient(circle at 88% 88%, #eef1e5 0, transparent 40%);
   background-attachment: fixed;
 }
@@ -158,12 +159,12 @@ body {
   table-layout: fixed;
 }
 
-.day-header,
-.day-cell {
-  width: 142px;
+.corner-header,
+.hour-cell {
+  width: 112px;
 }
 
-.day-header {
+.corner-header {
   padding: 6px 10px 10px;
   text-align: left;
   font-size: 12px;
@@ -173,52 +174,64 @@ body {
   color: var(--ink-soft);
 }
 
-.slot-header {
+.day-header {
   padding: 0 0 4px;
 }
 
-.slot-input {
+.day-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
-  padding: 8px 6px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--tabby-dark);
-  background: var(--sand);
-  border: 1px solid var(--border);
+  padding: 9px 6px;
   border-radius: 10px;
-}
-
-.slot-input:focus {
-  outline: 2px solid var(--sage);
-  outline-offset: 1px;
-}
-
-.day-cell {
-  padding: 10px 12px;
-  border-radius: 11px;
+  border: 1px solid var(--border);
   background: var(--sand);
-  text-align: left;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--tabby-dark);
   white-space: nowrap;
 }
 
-.today .day-cell {
+.day-header.today .day-label {
   background: var(--sage-soft);
+  border-color: #c9dabc;
   color: #4e6843;
 }
 
 .today-badge {
-  margin-left: 8px;
   padding: 2px 7px;
   border-radius: 999px;
   background: var(--sage);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
-  vertical-align: 1px;
+}
+
+.hour-cell {
+  padding: 0;
+}
+
+.hour-input {
+  width: 100%;
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tabby-dark);
+  background: var(--sand);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.schedule-table tbody tr:nth-child(even) .hour-input {
+  background: #ece0ce;
+}
+
+.hour-input:focus {
+  outline: 2px solid var(--sage);
+  outline-offset: 1px;
 }
 
 .activity-cell {
@@ -255,7 +268,7 @@ body {
 }
 
 .activity-input::placeholder,
-.slot-input::placeholder {
+.hour-input::placeholder {
   color: #b9a894;
   font-weight: 400;
 }
