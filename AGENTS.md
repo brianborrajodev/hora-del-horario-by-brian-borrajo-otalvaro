@@ -70,6 +70,7 @@ Si cambia la forma de los datos guardados, incluir migración o compatibilidad c
 
 ## Reglas de UX y comportamiento
 - Idioma principal de la interfaz: **español**.
+- **Pantalla completa:** todas las páginas/vistas de la aplicación deben ocupar la pantalla completa, sin márgenes exteriores ni áreas vacías alrededor. El contenedor raíz debe llenar todo el ancho y alto disponibles (`100vw` / `100vh` o `100%` de la ventana) y el contenido debe adaptarse al redimensionado. La splash screen conserva su tamaño fijo de diseño y no forma parte de esta regla.
 - Interfaz simple, legible y rápida de usar.
 - La fecha y hora de referencia son siempre las del **equipo local** del usuario.
 - Las acciones de marcar/desmarcar checklist deben reflejarse de inmediato.

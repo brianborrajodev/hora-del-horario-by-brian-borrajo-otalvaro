@@ -11,6 +11,13 @@ files:
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
 asarUnpack:
   - resources/**
+extraResources:
+  - from: resources/splash.html
+    to: splash.html
+  - from: resources/splash-art.svg
+    to: splash-art.svg
+  - from: resources/splash-wheel.svg
+    to: splash-wheel.svg
 win:
   executableName: hora-del-horario
 nsis:

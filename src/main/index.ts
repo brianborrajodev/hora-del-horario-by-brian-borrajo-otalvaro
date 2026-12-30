@@ -3,7 +3,43 @@ import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 
+const SPLASH_MIN_DURATION_MS = 8000
+
+function createSplashWindow(): BrowserWindow {
+  const splash = new BrowserWindow({
+    width: 896,
+    height: 504,
+    resizable: false,
+    frame: false,
+    transparent: false,
+    show: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    autoHideMenuBar: true,
+    backgroundColor: '#F9F3E7',
+    ...(process.platform === 'linux' ? { icon } : {}),
+    webPreferences: {
+      sandbox: true
+    }
+  })
+
+  splash.on('ready-to-show', () => {
+    splash.show()
+  })
+
+  const splashPath = app.isPackaged
+    ? join(process.resourcesPath, 'splash.html')
+    : join(__dirname, '../../resources/splash.html')
+
+  void splash.loadFile(splashPath)
+
+  return splash
+}
+
 function createWindow(): void {
+  const splash = createSplashWindow()
+  const splashStartedAt = Date.now()
+
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 1100,
@@ -19,8 +55,22 @@ function createWindow(): void {
     }
   })
 
+  const showMainWindow = (): void => {
+    const elapsed = Date.now() - splashStartedAt
+    const remaining = Math.max(0, SPLASH_MIN_DURATION_MS - elapsed)
+
+    setTimeout(() => {
+      if (!splash.isDestroyed()) {
+        splash.close()
+      }
+      if (!mainWindow.isDestroyed()) {
+        mainWindow.show()
+      }
+    }, remaining)
+  }
+
   mainWindow.on('ready-to-show', () => {
-    mainWindow.show()
+    showMainWindow()
   })
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
