@@ -1,0 +1,191 @@
+.home-page {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #f9f3e7 url('../assets/home-page-bg.jpeg') center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lienzo 16:9 escalado para cubrir toda la ventana sin márgenes vacíos.
+   Todas las posiciones son porcentajes del diseño (1344 x 756) y las
+   tipografías usan cqw para escalarse junto con el arte. */
+.home-stage {
+  position: relative;
+  flex: none;
+  width: max(100vw, calc(100vh * 1344 / 756));
+  height: max(100vh, calc(100vw * 756 / 1344));
+  container-type: size;
+  font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+  user-select: none;
+}
+
+.home-header,
+.home-action,
+.home-footer {
+  position: absolute;
+}
+
+.home-header {
+  left: 34.675%;
+  top: 58%;
+  width: 30.65%;
+  height: 7.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2.2cqw;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #604633;
+  animation: home-rise 650ms 80ms ease-out both;
+}
+
+.home-title {
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 1.24cqw;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff9ec;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.home-action {
+  top: 68.9%;
+  height: 5.69%;
+  padding: 0;
+  border: none;
+  border-radius: 0.9cqw;
+  background: #cbd9b8;
+  color: #604633;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 1.02cqw;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
+}
+
+.home-action-left {
+  left: 34.97%;
+  width: 14.51%;
+  animation: home-rise 650ms 200ms ease-out both;
+  gap: 0.45cqw;
+}
+
+.home-action-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transform: translateY(-1px);
+}
+
+.home-action-right {
+  left: 50.52%;
+  width: 14.58%;
+  animation: home-rise 650ms 300ms ease-out both;
+  gap: 0.45cqw;
+  background: #cbd0c5;
+}
+
+.home-action-schedule {
+  left: 34.97%;
+  top: 76%;
+  width: 30.13%;
+  gap: 0.45cqw;
+  background: #f2d98b;
+  animation: home-rise 650ms 380ms ease-out both;
+}
+
+.home-schedule-icon {
+  flex: none;
+}
+
+.home-settings-icon {
+  flex: none;
+}
+
+.home-action:hover {
+  background: #d8bd9e;
+  box-shadow: inset 0 0 0 0.09cqw rgb(130 146 102 / 45%);
+}
+
+.home-action:active {
+  transform: translateY(0.1cqw);
+}
+
+.home-action:focus-visible {
+  outline: 0.14cqw solid #7e9a6b;
+  outline-offset: 0.14cqw;
+}
+
+.home-footer {
+  left: 35.57%;
+  top: 86.11%;
+  width: 28.87%;
+  height: 9.66%;
+  pointer-events: none;
+}
+
+.home-tagline {
+  position: absolute;
+  left: 51.2%;
+  top: 37%;
+  transform: translate(-50%, -50%);
+  font-family: Georgia, 'Palatino Linotype', serif;
+  font-style: italic;
+  font-size: 1.1cqw;
+  color: #604633;
+  white-space: nowrap;
+  animation: home-rise 650ms 400ms ease-out both;
+}
+
+.home-copyright {
+  position: absolute;
+  left: 50.2%;
+  top: 71%;
+  transform: translate(-50%, -50%);
+  font-size: 0.72cqw;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #7c6857;
+  white-space: nowrap;
+  animation: home-rise 650ms 500ms ease-out both;
+}
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6cqw);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Las etiquetas con translate(-50%, -50%) conservan su centrado al animar */
+.home-tagline,
+.home-copyright {
+  animation-name: home-rise-centered;
+}
+
+@keyframes home-rise-centered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 0.6cqw));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
