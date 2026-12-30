@@ -89,6 +89,14 @@ Si cambia la forma de los datos guardados, incluir migración o compatibilidad c
 - Cada decisión técnica o de producto relevante (persistencia, notificaciones, modelo de datos, empaquetado, etc.) debe documentarse como un ADR en esa carpeta.
 - Antes de tomar decisiones grandes, revisar los ADRs existentes en `/docs` (si los hay) para mantener coherencia.
 
+### Diseños visuales de referencia (`/docs/designs`)
+Nombres actuales de los archivos SVG (usar siempre estos al referenciarlos):
+- `docs/designs/splash-screen-design.svg` — pantalla de carga (de aquí se derivan `resources/splash-art.svg` y `resources/splash-wheel.svg`).
+- `docs/designs/home-page-design.svg` — página de inicio.
+- `docs/designs/the-horary-page-initial-design.svg` — vista inicial del horario.
+- `docs/designs/saved-horarys-page-design.svg` — horarios guardados.
+- `docs/designs/settings-page-design.svg` — configuración.
+
 ## Convenciones para agentes
 - Antes de cambiar código, revisar los archivos relacionados para mantener el estilo y la estructura existentes.
 - No eliminar ni sobrescribir trabajo del usuario sin verificar.
