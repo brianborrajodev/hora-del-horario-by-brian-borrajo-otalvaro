@@ -9,7 +9,7 @@ export default function App(): React.JSX.Element {
   const [view, setView] = useState<View>('home')
 
   if (view === 'horario') {
-    return <HorarioPage />
+    return <HorarioPage onBack={() => setView('home')} />
   }
 
   if (view === 'ajustes') {

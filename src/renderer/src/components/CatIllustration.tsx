@@ -96,13 +96,17 @@ export default function CatIllustration({ size = 116 }: CatIllustrationProps): R
         strokeLinecap="round"
       />
 
-      {/* Ojos verdes */}
-      <ellipse cx="64" cy="72" rx="9" ry="8" fill="#7E9A6B" stroke="#3B2C22" strokeWidth="1.8" />
-      <ellipse cx="96" cy="72" rx="9" ry="8" fill="#7E9A6B" stroke="#3B2C22" strokeWidth="1.8" />
-      <ellipse cx="64" cy="72" rx="2.6" ry="6" fill="#2B211A" />
-      <ellipse cx="96" cy="72" rx="2.6" ry="6" fill="#2B211A" />
-      <circle cx="61.5" cy="69" r="2" fill="#FFFFFF" />
-      <circle cx="93.5" cy="69" r="2" fill="#FFFFFF" />
+      {/* Ojos amarillos */}
+      <g className="cat-eye">
+        <ellipse cx="64" cy="72" rx="9" ry="8" fill="#F2C94C" stroke="#3B2C22" strokeWidth="1.8" />
+        <ellipse cx="64" cy="72" rx="2.6" ry="6" fill="#2B211A" />
+        <circle cx="61.5" cy="69" r="2" fill="#FFFFFF" />
+      </g>
+      <g className="cat-eye">
+        <ellipse cx="96" cy="72" rx="9" ry="8" fill="#F2C94C" stroke="#3B2C22" strokeWidth="1.8" />
+        <ellipse cx="96" cy="72" rx="2.6" ry="6" fill="#2B211A" />
+        <circle cx="93.5" cy="69" r="2" fill="#FFFFFF" />
+      </g>
 
       {/* Nariz y boca */}
       <path d="M75 84L85 84L80 90Z" fill="#D68D84" />
