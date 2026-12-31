@@ -79,7 +79,7 @@ npm run build:linux
 
 ## Documentación
 Las decisiones técnicas y de producto (ADRs) se documentarán en la carpeta [`/docs`](./docs).
-Los diseños visuales de referencia están en [`docs/designs`](./docs/designs) (`splash-screen-design.svg`, `home-page-design.svg`, `the-horary-page-initial-design.svg`, `saved-horarys-page-design.svg` y `settings-page-design.svg`).
+Los diseños visuales de referencia están en [`docs/designs`](./docs/designs) (`splash-screen-design.svg`, `home-page-design.svg`, `the-schedule-page-initial-design.svg`, `saved-schedules-page-design.svg` y `settings-page-design.svg`).
 
 ## Estado del proyecto
 La aplicación está en desarrollo. La base actual incluye la estructura de escritorio con Electron + React y la vista de horario; las funcionalidades de notificaciones y checklist diario forman parte del objetivo del producto y se irán incorporando progresivamente.

@@ -93,8 +93,8 @@ Si cambia la forma de los datos guardados, incluir migración o compatibilidad c
 Nombres actuales de los archivos SVG (usar siempre estos al referenciarlos):
 - `docs/designs/splash-screen-design.svg` — pantalla de carga (de aquí se derivan `resources/splash-art.svg` y `resources/splash-wheel.svg`).
 - `docs/designs/home-page-design.svg` — página de inicio.
-- `docs/designs/the-horary-page-initial-design.svg` — vista inicial del horario.
-- `docs/designs/saved-horarys-page-design.svg` — horarios guardados.
+- `docs/designs/the-schedule-page-initial-design.svg` — vista inicial del horario.
+- `docs/designs/saved-schedules-page-design.svg` — horarios guardados.
 - `docs/designs/settings-page-design.svg` — configuración.
 
 ## Convenciones para agentes
