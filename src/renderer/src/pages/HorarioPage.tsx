@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import CatIllustration from '../components/CatIllustration'
 import PawIcon from '../components/PawIcon'
+import { loadSettings } from '../settings'
 
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
 const MAX_HOURS = 10
@@ -103,7 +104,8 @@ function HorarioPage({ onBack }: HorarioPageProps): React.JSX.Element {
   }, [scheduleName])
 
   const hourCount = schedule.hours.length
-  const todayIndex = (new Date().getDay() + 6) % 7
+  const { highlightToday } = loadSettings()
+  const todayIndex = highlightToday ? (new Date().getDay() + 6) % 7 : -1
 
   const addHour = (): void => {
     setSchedule((prev) => {
