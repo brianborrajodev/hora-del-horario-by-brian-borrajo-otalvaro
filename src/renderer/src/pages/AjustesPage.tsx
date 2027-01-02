@@ -2,11 +2,8 @@
 import SettingsCatIllustration from '../components/SettingsCatIllustration'
 import PawIcon from '../components/PawIcon'
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type AppSettings } from '../settings'
+import { deleteAllSchedules } from '../schedules'
 import './ajustes.css'
-
-const SCHEDULE_KEY = 'hora-del-horario:schedule:v2'
-const LEGACY_SCHEDULE_KEY = 'hora-del-horario:schedule:v1'
-const SCHEDULE_NAME_KEY = 'hora-del-horario:schedule-name:v1'
 
 interface AjustesPageProps {
   onBack: () => void
@@ -33,9 +30,7 @@ export default function AjustesPage({ onBack }: AjustesPageProps): React.JSX.Ele
   }
 
   const clearScheduleData = (): void => {
-    localStorage.removeItem(SCHEDULE_KEY)
-    localStorage.removeItem(LEGACY_SCHEDULE_KEY)
-    localStorage.removeItem(SCHEDULE_NAME_KEY)
+    deleteAllSchedules()
     setIsClearScheduleModalOpen(false)
     setIsDeletedModalOpen(true)
   }

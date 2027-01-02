@@ -106,6 +106,89 @@
   animation: home-rise 650ms 380ms ease-out both;
 }
 
+.home-main-schedule {
+  position: absolute;
+  left: 30.5%;
+  top: 49.5%;
+  width: 39%;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  animation: home-rise 650ms 40ms ease-out both;
+}
+
+.home-main-schedule-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55cqw;
+  max-width: 100%;
+  padding: 0.7cqw 1.3cqw;
+  border-radius: 999px;
+  background: rgba(255, 251, 242, 0.92);
+  border: 1px solid #dbcda9;
+  box-shadow: 0 0.25cqw 0.9cqw rgb(96 70 51 / 12%);
+  color: #7c6857;
+  font-size: 0.92cqw;
+  white-space: nowrap;
+  backdrop-filter: blur(2px);
+}
+
+.home-main-schedule.has-main .home-main-schedule-pill {
+  background: #fff8df;
+  border-color: #e2c96a;
+  box-shadow: 0 0.25cqw 1cqw rgb(146 112 24 / 16%);
+}
+
+.home-main-schedule-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9cqw;
+  height: 1.9cqw;
+  border-radius: 50%;
+  background: #efe6d2;
+  flex: none;
+}
+
+.home-main-schedule.has-main .home-main-schedule-icon-wrap {
+  background: #f6e3a1;
+}
+
+.home-main-schedule-icon {
+  flex: none;
+  width: 1cqw;
+  height: 1cqw;
+  color: #b8a98f;
+}
+
+.home-main-schedule.has-main .home-main-schedule-icon {
+  color: #c89a1e;
+}
+
+.home-main-schedule-label {
+  font-weight: 800;
+  color: #604633;
+}
+
+.home-main-schedule-sep {
+  color: #b8a38a;
+  font-weight: 700;
+}
+
+.home-main-schedule-name {
+  min-width: 0;
+  max-width: 18cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: #7c6857;
+}
+
+.home-main-schedule.has-main .home-main-schedule-name {
+  color: #6a4d00;
+}
+
 .home-schedule-icon {
   flex: none;
 }

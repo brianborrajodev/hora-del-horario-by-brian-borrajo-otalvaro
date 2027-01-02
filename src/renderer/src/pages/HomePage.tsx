@@ -1,14 +1,20 @@
+import { getMainSchedule } from '../schedules'
 import './home.css'
 
 interface HomePageProps {
-  onOpenSchedule: () => void
+  onCreateSchedule: () => void
+  onOpenSchedules: () => void
   onOpenSettings: () => void
 }
 
 export default function HomePage({
-  onOpenSchedule,
+  onCreateSchedule,
+  onOpenSchedules,
   onOpenSettings
 }: HomePageProps): React.JSX.Element {
+  const mainSchedule = getMainSchedule()
+  const mainName = mainSchedule?.name.trim() || (mainSchedule ? 'Horario sin nombre' : null)
+
   return (
     <main className="home-page">
       <div className="home-stage">
@@ -16,7 +22,7 @@ export default function HomePage({
           <h1 className="home-title">¡Hora del horario!</h1>
         </div>
 
-        <button type="button" className="home-action home-action-left" onClick={onOpenSchedule}>
+        <button type="button" className="home-action home-action-left" onClick={onCreateSchedule}>
           <span className="home-action-add" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
               <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
@@ -39,7 +45,7 @@ export default function HomePage({
           <span>Ajustes</span>
         </button>
 
-        <button type="button" className="home-action home-action-schedule" onClick={onOpenSchedule}>
+        <button type="button" className="home-action home-action-schedule" onClick={onOpenSchedules}>
           <svg
             className="home-schedule-icon"
             viewBox="0 0 24 24"
@@ -55,8 +61,28 @@ export default function HomePage({
             <rect x="3" y="5" width="18" height="16" rx="2" />
             <path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" />
           </svg>
-          <span>Mi horario</span>
+          <span>Mis horarios</span>
         </button>
+
+        <div className={`home-main-schedule${mainName ? ' has-main' : ''}`} aria-live="polite">
+          <div className="home-main-schedule-pill">
+            <span className="home-main-schedule-icon-wrap" aria-hidden="true">
+              <svg
+                className="home-main-schedule-icon"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill={mainName ? 'currentColor' : 'none'}
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <path d="M12 3.5 14.7 9l6 .9-4.3 4.2 1 6-5.4-2.9L6.6 20l1-6L3.3 9.9l6-.9L12 3.5Z" />
+              </svg>
+            </span>
+            <span className="home-main-schedule-label">Horario principal:</span>
+            <span className="home-main-schedule-name">{mainName ?? 'Ninguno seleccionado'}</span>
+          </div>
+        </div>
 
         <div className="home-footer">
           <p className="home-tagline">Organiza tus días</p>
