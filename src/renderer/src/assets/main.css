@@ -126,12 +126,19 @@ body {
   animation: save-button-pulse 1.8s ease-in-out infinite;
 }
 
-.save-button:hover {
+.save-button:hover:not(:disabled) {
   background: #ffdb65;
 }
 
-.save-button:active {
+.save-button:active:not(:disabled) {
   transform: translateY(1px);
+}
+
+.save-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  animation: none;
+  box-shadow: none;
 }
 
 .save-button:focus-visible {
